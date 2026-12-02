@@ -9,11 +9,7 @@ fn main() {
         let mut moves = 0;
         let mut cur_pos = 0;
         input.chars().for_each(|c| {
-            let mut dist = pos[&c] - cur_pos;
-            if dist <= 0 {
-                dist += 6;
-            }
-            moves += dist;
+            moves += (6 + pos[&c] - cur_pos) % 6;
             cur_pos = pos[&c];
         });
         moves
@@ -24,18 +20,13 @@ fn main() {
         input.chars().for_each(|c| {
             freq.entry(c).and_modify(|f| *f += 1).or_insert(1);
         });
-        let mut moves = 0;
+        let mut moves = freq[&'r'] * 6;
         let mut cur_pos = 0;
-        moves += freq[&'r'] * 6;
         ['v', 'b', 'g', 'y', 'o'].iter().for_each(|c| {
             if !freq.contains_key(c) {
                 return;
             }
-            let mut dist = pos[c] - cur_pos;
-            if dist <= 0 {
-                dist += 6;
-            }
-            moves += dist;
+            moves += (6 + pos[c] - cur_pos) % 6;
             moves += (freq[c] - 1) * 6;
             cur_pos = pos[c];
         });
