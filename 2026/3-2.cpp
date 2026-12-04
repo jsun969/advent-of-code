@@ -32,10 +32,10 @@ int main() {
 				for (int y2 = y1 + 1; y2 < COLS; ++y2) {
 					if (grid[x2][y2] != '#') continue;
 					int a = x2 - x1, b = y2 - y1;
-					int x3 = x1 + b, y3 = y1 - a;
-					if (x3 >= ROWS || y3 >= COLS || grid[x3][y3] != '#') continue;
-					int x4 = x2 + b, y4 = y2 - a;
-					if (x4 >= ROWS || y4 >= COLS || grid[x4][y4] != '#') continue;
+					int x3 = x1 + b, y3 = y1 - a,
+						x4 = x2 + b, y4 = y2 - a;
+					if (x3 >= ROWS || y3 < 0 || x4 >= ROWS || y4 < 0 || grid[x4][y4] != '#' || grid[x3][y3] != '#')
+						continue;
 					++cnt;
 				}
 			}
