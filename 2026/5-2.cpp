@@ -1,3 +1,4 @@
+#include <format>
 #include <iostream>
 #include <memory>
 #include <sstream>
@@ -51,9 +52,7 @@ public:
 class Octal : public Button {
 public:
 	string calc(string display) override {
-		ostringstream ss;
-		ss << oct << stol(display);
-		return ss.str();
+		return format("{:o}", stol(display));
 	}
 };
 class Backspace : public Button {
@@ -103,7 +102,7 @@ int main() {
 			for (const auto& op : ops) {
 				auto dStr = to_string(d);
 				auto newDisplay = op->calc(dStr);
-				if (newDisplay.length() <= 4 && displays.count(stol(newDisplay)) == 0) {
+				if (newDisplay.length() <= 4 && !displays.contains(stol(newDisplay))) {
 					newDisplays.push_back(stol(newDisplay));
 				}
 			}
